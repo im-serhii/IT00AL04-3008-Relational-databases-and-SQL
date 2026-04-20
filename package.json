@@ -1,0 +1,16 @@
+{
+  "name": "sauna-booking-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "db:up": "docker compose --env-file server/.env up -d --wait mysql",
+    "db:down": "docker compose --env-file server/.env down --volumes --remove-orphans",
+    "db:logs": "docker compose --env-file server/.env logs -f mysql",
+    "start:all": "./scripts/start-all.sh",
+    "stop:all": "./scripts/stop-all.sh",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client"
+  }
+}
